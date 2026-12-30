@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlparse
 
 db = dataset.connect('sqlite:///books.db')
 
-base_url = 'http://books.toscrape.com/'
+base_url = 'https://books.toscrape.com/'
 
 def scrape_books(html_soup, url):
     for book in html_soup.select('article.product_pod'):

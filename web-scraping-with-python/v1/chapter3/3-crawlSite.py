@@ -37,15 +37,19 @@ def getRandomExternalLink(startingPage):
     bsObj = BeautifulSoup(html, "html.parser")
     externalLinks = getExternalLinks(bsObj, splitAddress(startingPage)[0])
     if len(externalLinks) == 0:
-        internalLinks = getInternalLinks(startingPage)
+        internalLinks = getInternalLinks(bsObj, splitAddress(startingPage)[0])
         return getRandomExternalLink(internalLinks[random.randint(0, 
                                   len(internalLinks)-1)])
     else:
         return externalLinks[random.randint(0, len(externalLinks)-1)]
     
 def followExternalOnly(startingSite):
-    externalLink = getRandomExternalLink("http://oreilly.com")
-    print("Random external link is: "+externalLink)
-    followExternalOnly(externalLink)
+    visited = set()
+    while True:
+        externalLink = getRandomExternalLink("https://oreilly.com")
+        print("Random external link is: "+externalLink)
+        if externalLink in visited:
+            break
+        visited.add(externalLink)
             
-followExternalOnly("http://oreilly.com")
+followExternalOnly("https://oreilly.com")

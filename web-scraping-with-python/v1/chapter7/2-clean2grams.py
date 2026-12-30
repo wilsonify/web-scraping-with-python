@@ -29,7 +29,7 @@ def getNgrams(input, n):
             output[newNGram] = 1
     return output
 
-html = urlopen("http://en.wikipedia.org/wiki/Python_(programming_language)")
+html = urlopen("https://en.wikipedia.org/wiki/Python_(programming_language)")
 bsObj = BeautifulSoup(html, "html.parser")
 content = bsObj.find("div", {"id":"mw-content-text"}).get_text()
 #ngrams = getNgrams(content, 2)

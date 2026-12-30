@@ -20,15 +20,15 @@ print("Length of Sentence: ",len(sentence), '& splitSentence: ',len(splitSentenc
 print(splitSentence)
 
 #Findall
-matches = re.findall(r"([A-Z+]+)\,",sentence)
+matches = re.findall(r"([A-Z+]+),",sentence)
 print("Findall found total ",len(matches)," Matches >> ",matches)
 #Findall found total  6  Matches >>  ['R', 'MATLAB', 'SAS', 'C', 'C++', 'VB']
 
-matches = re.findall(r"([A-Z]+)\,",sentence)
+matches = re.findall(r"([A-Z]+),",sentence)
 print("Findall found total ",len(matches)," Matches >> ",matches)
 #Findall found total  5  Matches >>  ['R', 'MATLAB', 'SAS', 'C', 'VB']
 
-matches = re.findall(r"\s*([\sorA-Z+]+)\)",sentence) #r'\s*([A-Z]+)\)' matches 'FORTRAN'
+matches = re.findall(r"([A-Za-z+ ]+)\)",sentence) #r'\s*([A-Z]+)\)' matches 'FORTRAN'
 print("Findall found total ",len(matches)," Matches >> ",matches)
 #Findall found total  1  Matches >>  ['or FORTRAN']
 

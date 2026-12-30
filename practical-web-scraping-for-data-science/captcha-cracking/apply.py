@@ -2,7 +2,7 @@ from keras.models import load_model
 import pickle
 import os.path
 from glob import glob
-from random import choice
+from random import SystemRandom
 from functions import *
 from constants import *
 
@@ -15,7 +15,7 @@ model = load_model(MODEL_FILE)
 # In a real setup, you'd obviously plug this into your web scraping pipeline
 # and pass a "live" captcha image
 image_files = list(glob(os.path.join(CAPTCHA_FOLDER, '*.png')))
-image_file = choice(image_files)
+image_file = SystemRandom().choice(image_files)
 
 print('Testing:', image_file)
 

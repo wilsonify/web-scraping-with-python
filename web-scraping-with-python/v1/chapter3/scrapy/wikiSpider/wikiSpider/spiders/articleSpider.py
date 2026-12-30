@@ -5,7 +5,7 @@ from scrapy.linkextractors import LinkExtractor
 class ArticleSpider(CrawlSpider):
     name = "article"
     allowed_domains = ["en.wikipedia.org"]
-    start_urls = ["http://en.wikipedia.org/wiki/Python_%28programming_language%29"]
+    start_urls = ["https://en.wikipedia.org/wiki/Python_%28programming_language%29"]
     rules = [
         Rule(LinkExtractor(allow=('(/wiki/)((?!:).)*$'),), callback="parse_item", follow=True)
     ]

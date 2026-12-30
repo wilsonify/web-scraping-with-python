@@ -9,10 +9,10 @@ def read_url(url):
 if __name__ == "__main__":
 
     dataSet=list()
-    sourceUrl = 'http://godfreysfeed.com/dealersandlocations.php'
+    sourceUrl = 'https://godfreysfeed.com/dealersandlocations.php'
     page = read_url(sourceUrl)
 
-    pLatLng= r'var latLng = new google.maps.LatLng\((?P<lat>.*)\,\s*(?P<lng>.*)\)\;'
+    pLatLng= r'var latLng = new google.maps.LatLng\((?P<lat>[^,)]*),\s*(?P<lng>[^)]*)\);'
     latlngs = re.findall(pLatLng,page)
     print("Findall found total LatLngs: ", len(latlngs))
 
@@ -25,8 +25,8 @@ if __name__ == "__main__":
         dealerInfo = re.split(r'<br>',re.sub(r'<br><br>','',dealer))
         name = re.findall(r'\'>(.*?)</span',dealerInfo[0])[0]
         address = re.findall(r'>(.*)<',dealerInfo[1])[0]
-        city = re.findall(r'>(.*),\s*(.*)<',dealerInfo[2])[0][0]
-        state = re.findall(r'>(.*),\s*(.*)<',dealerInfo[2])[0][1]
+        city = re.findall(r'>([^<,]*),\s*([^<]*)<',dealerInfo[2])[0][0]
+        state = re.findall(r'>([^<,]*),\s*([^<]*)<',dealerInfo[2])[0][1]
         zip = re.findall(r'>(.*)<',dealerInfo[3])[0]
         lat = latlngs[d][0]
         lng = latlngs[d][1]

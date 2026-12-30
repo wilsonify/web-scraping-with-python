@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 import pandas
 
-url = 'http://www.iata.org/publications/Pages/code-search.aspx'
+url = 'https://www.iata.org/publications/Pages/code-search.aspx'
 
 def get_results(airline_name):
     session = requests.Session()

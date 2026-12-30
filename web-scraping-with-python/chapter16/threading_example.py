@@ -8,7 +8,10 @@ def print_time(threadName, delay, iterations):
         seconds_elapsed = str(int(time.time()) - start)
         print ('{} {}'.format(seconds_elapsed, threadName))
 
-t = threading.Thread(target=print_time, args=('Fizz', 3, 33)).start()
-t = threading.Thread(target=print_time, args=('Buzz', 5, 20)).start()
-t = threading.Thread(target=print_time, args=('Counter', 1, 100)).start()
+t = threading.Thread(target=print_time, args=('Fizz', 3, 33))
+t.start()
+t = threading.Thread(target=print_time, args=('Buzz', 5, 20))
+t.start()
+t = threading.Thread(target=print_time, args=('Counter', 1, 100))
+t.start()
 

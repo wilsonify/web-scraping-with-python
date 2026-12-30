@@ -1,4 +1,5 @@
-from random import choice
+from random import SystemRandom
+choice = SystemRandom().choice
 from captcha.image import ImageCaptcha
 import os.path
 from os import makedirs

@@ -21,11 +21,11 @@ def scrape_article(path, queue):
     bsObj = BeautifulSoup(html, 'html.parser')
     title = bsObj.find('h1').get_text()
     print('Scraping {} in process {}'.format(title, os.getpid()))
-    links = getLinks(bsObj)
+    links = getLinks(bsObj, queue)
     if len(links) > 0:
         newArticle = links[random.randint(0, len(links)-1)].attrs['href']
         print(newArticle)
-        scrape_article(newArticle)
+        scrape_article(newArticle, queue)
 
 processes = []
 queue = Queue()

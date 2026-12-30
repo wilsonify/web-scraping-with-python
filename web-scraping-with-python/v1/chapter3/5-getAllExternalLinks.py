@@ -47,9 +47,14 @@ def getRandomExternalLink(startingPage):
         return externalLinks[random.randint(0, len(externalLinks)-1)]
     
 def followExternalOnly(startingSite):
-    externalLink = getRandomExternalLink(startingSite)
-    print("Random external link is: "+externalLink)
-    followExternalOnly(externalLink)
+    visited = set()
+    while True:
+        externalLink = getRandomExternalLink(startingSite)
+        print("Random external link is: "+externalLink)
+        if externalLink in visited:
+            break
+        visited.add(externalLink)
+        startingSite = externalLink
             
 #Collects a list of all external URLs found on the site
 allExtLinks = set()
@@ -70,7 +75,7 @@ def getAllExternalLinks(siteUrl):
             allIntLinks.add(link)
             getAllExternalLinks(link)
 
-followExternalOnly("http://oreilly.com")
+followExternalOnly("https://oreilly.com")
 
-allIntLinks.add("http://oreilly.com")
-getAllExternalLinks("http://oreilly.com")
+allIntLinks.add("https://oreilly.com")
+getAllExternalLinks("https://oreilly.com")

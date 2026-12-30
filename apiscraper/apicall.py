@@ -58,7 +58,6 @@ class APICall:
 		params = dict()
 		for key, value in self.params.items():
 			params[key] = value[0]
-		str(self.base)+str(self.path)
 		#get baseline
 		baseline = requests.get(str(self.base)+str(self.path), params=params).text
 		for key in params.keys():

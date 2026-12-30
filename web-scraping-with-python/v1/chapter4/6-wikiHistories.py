@@ -8,15 +8,15 @@ import re
 
 random.seed(datetime.datetime.now())
 def getLinks(articleUrl):
-    html = urlopen("http://en.wikipedia.org"+articleUrl)
+    html = urlopen("https://en.wikipedia.org"+articleUrl)
     bsObj = BeautifulSoup(html, "html.parser")
     return bsObj.find("div", {"id":"bodyContent"}).findAll("a", href=re.compile("^(/wiki/)((?!:).)*$"))
 
 def getHistoryIPs(pageUrl):
     #Format of revision history pages is: 
-    #http://en.wikipedia.org/w/index.php?title=Title_in_URL&action=history
+    #https://en.wikipedia.org/w/index.php?title=Title_in_URL&action=history
     pageUrl = pageUrl.replace("/wiki/", "")
-    historyUrl = "http://en.wikipedia.org/w/index.php?title="+pageUrl+"&action=history"
+    historyUrl = "https://en.wikipedia.org/w/index.php?title="+pageUrl+"&action=history"
     print("history url is: "+historyUrl)
     html = urlopen(historyUrl)
     bsObj = BeautifulSoup(html, "html.parser")

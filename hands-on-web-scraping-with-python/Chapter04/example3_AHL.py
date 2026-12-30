@@ -1,7 +1,7 @@
 from pyquery import PyQuery as pq
 import re
 
-sourceUrl = 'http://www.flyershistory.com/cgi-bin/ml-poffs.cgi'
+sourceUrl = 'https://www.flyershistory.com/cgi-bin/ml-poffs.cgi'
 dataSet = list()
 keys = ['year','month','day','game_date','team1', 'team1_score', 'team2', 'team2_score', 'game_status']
 
@@ -21,7 +21,7 @@ if __name__ == '__main__':
         team1 = tr.find('td').eq(1).text()
         if team1 != '':
             game_date = tr.find('td').eq(0).text()
-            dates = re.search(r'(.*)-(.*)-(.*)',game_date)
+            dates = re.search(r'([^-]*)-([^-]*)-([^-]*)',game_date)
 
             team1_score = tr.find('td').eq(2).text()
             team2 = tr.find('td').eq(4).text()

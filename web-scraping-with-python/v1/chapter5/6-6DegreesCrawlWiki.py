@@ -38,7 +38,7 @@ def getLinks(pageUrl, recursionLevel):
     if recursionLevel > 4:
         return
     pageId = insertPageIfNotExists(pageUrl)
-    html = urlopen("http://en.wikipedia.org"+pageUrl)
+    html = urlopen("https://en.wikipedia.org"+pageUrl)
     bsObj = BeautifulSoup(html, "html.parser")
     for link in bsObj.findAll("a", href=re.compile("^(/wiki/)((?!:).)*$")):
         insertLink(pageId, insertPageIfNotExists(link.attrs['href']))

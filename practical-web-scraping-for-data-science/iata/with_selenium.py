@@ -2,7 +2,7 @@ import pandas
 from selenium import webdriver
 from selenium.webdriver.support.ui import Select
 
-url = 'http://www.iata.org/publications/Pages/code-search.aspx'
+url = 'https://www.iata.org/publications/Pages/code-search.aspx'
 
 driver = webdriver.Chrome()
 driver.implicitly_wait(10)

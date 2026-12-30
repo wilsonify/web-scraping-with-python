@@ -9,4 +9,4 @@ jobs:
         with:
           fetch-depth: 0
       - name: Copy To Branches Action
-        uses: planetoftheweb/copy-to-branches@v1
+        uses: planetoftheweb/copy-to-branches@19c1bc105251a4e84efcd067a12b9600de1e6650 # v1

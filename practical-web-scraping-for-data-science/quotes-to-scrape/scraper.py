@@ -7,7 +7,7 @@ db = dataset.connect('sqlite:///quotes.db')
 
 authors_seen = set()
 
-base_url = 'http://quotes.toscrape.com/'
+base_url = 'https://quotes.toscrape.com/'
 
 def clean_url(url):
     # Clean '/author/Steve-Martin' to 'Steve-Martin'

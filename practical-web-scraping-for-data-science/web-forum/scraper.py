@@ -48,7 +48,7 @@ def get_thread_posts(url, max_pages=None):
             break
     return posts
 
-url = 'http://bpbasecamp.freeforums.net/board/27/gear-closet'
+url = 'https://bpbasecamp.freeforums.net/board/27/gear-closet'
 
 threads = get_forum_threads(url, max_pages=5)
 all_posts = []

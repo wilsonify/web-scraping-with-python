@@ -41,7 +41,7 @@ if len(captchaResponse) == 5:
                                            "...and I am definitely not a bot"}
     r = requests.post("http://www.pythonscraping.com/comment/reply/10", 
                           data=params)
-    responseObj = BeautifulSoup(r.text)
+    responseObj = BeautifulSoup(r.text, "html.parser")
     if responseObj.find("div", {"class":"messages"}) is not None:
         print(responseObj.find("div", {"class":"messages"}).get_text())
 else:

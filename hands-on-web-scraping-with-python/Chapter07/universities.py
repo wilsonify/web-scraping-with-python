@@ -2,7 +2,7 @@ import requests
 import json
 dataSet = []
 
-url = 'http://universities.hipolabs.com/search?name='
+url = 'https://universities.hipolabs.com/search?name='
 
 def readUrl(search):
     results = requests.get(url+search)

@@ -32,7 +32,7 @@ def plot_embedding(X, image_np_orig):
 
 print("Computing t-SNE embedding")
 
-tsne = manifold.TSNE(n_components=2, init='pca')
+tsne = manifold.TSNE(n_components=2, init='pca', random_state=0)
 X_tsne = tsne.fit_transform(image_np)
 
 plot_embedding(X_tsne, image_np_orig)

@@ -5,7 +5,7 @@ import re
 pages = set()
 def getLinks(pageUrl):
     global pages
-    html = urlopen("http://en.wikipedia.org"+pageUrl)
+    html = urlopen("https://en.wikipedia.org"+pageUrl)
     bsObj = BeautifulSoup(html, "html.parser")
     try:
         print(bsObj.h1.get_text())
